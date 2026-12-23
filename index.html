@@ -5468,7 +5468,7 @@ function openQuickAddModal(initialTipo, forColaborador){
             <div class="field"><label>Valor de entrada (€)</label><input type="number" id="qEntrada" min="0" step="0.01" value="0"></div>
           </div>
           <div class="field-row">
-            <div class="field"><label>Nº de parcelas (após a entrada)</label><select id="qParcelas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="field"><label>Nº de parcelas (após a entrada)</label><select id="qParcelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
             <div class="field"><label>Forma de pagamento</label><select id="qFormaPagamentoRec">${formasPagamento.map(f=>`<option>${f}</option>`).join('')}</select></div>
           </div>
         </div>
@@ -5736,7 +5736,7 @@ function openEditRecModal(recId){
   const opts = activeSellers().map(s=>`<option value="${s.id}" ${s.id===rec.vendedorId?'selected':''}>${s.nome}</option>`).join('');
   const serviceOpts = [...STATE.services].sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(s=>`<option value="${s.nome}">`).join('');
   const nAtual = rec.parcelas.length || rec.nParcelas || 1;
-  const opcoesParcelas = Array.from({length:8}, (_,i)=>i+1).map(n=>`<option value="${n}" ${n===nAtual?'selected':''}>${n}</option>`).join('');
+  const opcoesParcelas = Array.from({length:Math.max(12, nAtual||0)}, (_,i)=>i+1).map(n=>`<option value="${n}" ${n===nAtual?'selected':''}>${n}</option>`).join('');
   document.getElementById('modalRoot').innerHTML = `
   <div class="modal-backdrop" id="mBackdrop"><div class="modal">
     <div class="modal-head"><h3>Editar recorrência, ${rec.cliente}</h3><button id="mClose">&times;</button></div>
@@ -5886,7 +5886,7 @@ function openAddRecModal(forColaborador){
         <div class="field"><label>Valor de entrada (€)</label><input type="number" id="rEntrada" min="0" step="0.01" value="0"></div>
       </div>
       <div class="field-row">
-        <div class="field"><label>Nº de parcelas (após a entrada)</label><select id="rParcelas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div class="field"><label>Nº de parcelas (após a entrada)</label><select id="rParcelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
         <div class="field"><label>Forma de pagamento</label><select id="rFormaPagamento">${formasPagamentoList().map(f=>`<option>${f}</option>`).join('')}</select></div>
       </div>
     </div>
